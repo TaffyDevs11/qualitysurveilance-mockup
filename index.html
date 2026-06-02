@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quality Surveillance — Professional CCTV & Security Zimbabwe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --bg-void: #050810;
+  --bg-deep: #080d1a;
+  --bg-card: #0c1225;
+  --bg-card2: #0f1830;
+  --bg-border: #1a2845;
+  --accent-cyan: #00d4ff;
+  --accent-blue: #0088ff;
+  --accent-glow: rgba(0,212,255,0.18);
+  --accent-glow2: rgba(0,136,255,0.12);
+  --text-primary: #f0f4ff;
+  --text-secondary: #8899bb;
+  --text-muted: #4a5a7a;
+  --red-alert: #ff3355;
+  --green-active: #00ff88;
+  --font-display: 'Rajdhani', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+  --nav-h: 72px;
+  --radius: 4px;
+  --radius-lg: 8px;
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--bg-void);color:var(--text-primary);font-family:var(--font-body);overflow-x:hidden;line-height:1.6;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{cursor:pointer;border:none;background:none;font-family:inherit;}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg-deep);}
+::-webkit-scrollbar-thumb{background:var(--accent-cyan);border-radius:2px;}
+
+/* ============================================================
+   UTILITIES
+============================================================ */
+.container{max-width:1200px;margin:0 auto;padding:0 24px;}
+.section-label{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.2em;color:var(--accent-cyan);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.section-label::before{content:'';width:30px;height:1px;background:var(--accent-cyan);}
+.section-title{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-0.01em;}
+.highlight{color:var(--accent-cyan);}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;font-family:var(--font-display);font-size:1rem;font-weight:600;letter-spacing:0.05em;border-radius:var(--radius);transition:all 0.25s ease;cursor:pointer;position:relative;overflow:hidden;}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.05);opacity:0;transition:opacity 0.2s;}
+.btn:hover::after{opacity:1;}
+.btn-primary{background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));color:#050810;box-shadow:0 0 25px rgba(0,212,255,0.35);}
+.btn-primary:hover{box-shadow:0 0 40px rgba(0,212,255,0.6);transform:translateY(-1px);}
+.btn-outline{border:1px solid rgba(0,212,255,0.5);color:var(--accent-cyan);background:rgba(0,212,255,0.05);}
+.btn-outline:hover{border-color:var(--accent-cyan);background:rgba(0,212,255,0.12);box-shadow:0 0 20px rgba(0,212,255,0.2);}
+.btn-whatsapp{background:linear-gradient(135deg,#128c7e,#25d366);color:#fff;box-shadow:0 0 20px rgba(37,211,102,0.3);}
+.btn-whatsapp:hover{box-shadow:0 0 35px rgba(37,211,102,0.5);transform:translateY(-1px);}
+
+/* Reveal animations */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.active{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal-left.active{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal-right.active{opacity:1;transform:translateX(0);}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);display:flex;align-items:center;transition:background 0.4s ease,backdrop-filter 0.4s ease,box-shadow 0.4s ease;}
+#navbar.scrolled{background:rgba(5,8,16,0.92);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,212,255,0.15);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-logo-icon svg{width:20px;height:20px;fill:#050810;}
+.nav-logo-text{font-family:var(--font-display);font-size:1.15rem;font-weight:700;letter-spacing:0.03em;line-height:1;}
+.nav-logo-text span{display:block;font-family:var(--font-mono);font-size:0.6rem;color:var(--accent-cyan);letter-spacing:0.15em;font-weight:400;margin-top:2px;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links a{font-family:var(--font-display);font-size:0.9rem;font-weight:500;letter-spacing:0.06em;color:var(--text-secondary);padding:8px 14px;border-radius:var(--radius);transition:color 0.2s,background 0.2s;position:relative;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent-cyan);}
+.nav-links a.active::after{content:'';position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent-cyan);}
+.nav-cta{display:flex;align-items:center;gap:12px;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);transition:all 0.3s ease;}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+
+/* Mobile nav */
+.mobile-menu{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(5,8,16,0.97);backdrop-filter:blur(20px);z-index:999;padding:20px 24px 30px;border-bottom:1px solid var(--bg-border);transform:translateY(-10px);opacity:0;transition:opacity 0.3s,transform 0.3s;pointer-events:none;}
+.mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:all;}
+.mobile-menu a{display:block;padding:14px 0;font-family:var(--font-display);font-size:1.1rem;font-weight:600;letter-spacing:0.05em;color:var(--text-secondary);border-bottom:1px solid var(--bg-border);transition:color 0.2s;}
+.mobile-menu a:hover{color:var(--accent-cyan);}
+.mobile-menu .btn{margin-top:20px;width:100%;justify-content:center;}
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:var(--nav-h);}
+
+/* Grid background */
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.04) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 0%,transparent 75%);}
+
+/* Scan line effect */
+.hero-scanlines{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px);pointer-events:none;z-index:1;}
+
+/* Glow orb */
+.hero-orb{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,136,255,0.12) 0%,rgba(0,212,255,0.06) 40%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:pulse-orb 6s ease-in-out infinite;}
+@keyframes pulse-orb{0%,100%{transform:translate(-50%,-50%) scale(1);}50%{transform:translate(-50%,-50%) scale(1.08);}}
+
+/* Corner HUD decorations */
+.hud-corner{position:absolute;width:60px;height:60px;z-index:2;}
+.hud-tl{top:calc(var(--nav-h) + 20px);left:20px;border-top:2px solid var(--accent-cyan);border-left:2px solid var(--accent-cyan);}
+.hud-tr{top:calc(var(--nav-h) + 20px);right:20px;border-top:2px solid var(--accent-cyan);border-right:2px solid var(--accent-cyan);}
+.hud-bl{bottom:20px;left:20px;border-bottom:2px solid var(--accent-cyan);border-left:2px solid var(--accent-cyan);}
+.hud-br{bottom:20px;right:20px;border-bottom:2px solid var(--accent-cyan);border-right:2px solid var(--accent-cyan);}
+
+/* Animated status bar */
+.hero-status{position:absolute;top:calc(var(--nav-h) + 15px);left:50%;transform:translateX(-50%);font-family:var(--font-mono);font-size:0.65rem;color:var(--text-muted);display:flex;align-items:center;gap:16px;z-index:3;white-space:nowrap;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green-active);box-shadow:0 0 8px var(--green-active);animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;};}
+
+.hero-content{position:relative;z-index:5;max-width:800px;margin:0 auto;text-align:center;padding:60px 24px;}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.72rem;color:var(--accent-cyan);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;justify-content:center;gap:12px;}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-cyan));}
+.hero-eyebrow::after{background:linear-gradient(90deg,var(--accent-cyan),transparent);}
+.hero-headline{font-family:var(--font-display);font-size:clamp(2.4rem,5.5vw,4.2rem);font-weight:700;line-height:1.08;letter-spacing:-0.02em;margin-bottom:22px;animation:hero-in 0.9s 0.2s both ease;}
+@keyframes hero-in{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-headline em{font-style:normal;color:var(--accent-cyan);position:relative;}
+.hero-headline em::after{content:'';position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:linear-gradient(90deg,var(--accent-blue),var(--accent-cyan));border-radius:1px;}
+.hero-sub{font-size:1.08rem;color:var(--text-secondary);max-width:580px;margin:0 auto 36px;line-height:1.7;animation:hero-in 0.9s 0.4s both ease;}
+
+/* Trust badges */
+.trust-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px;animation:hero-in 0.9s 0.6s both ease;}
+.badge{display:flex;align-items:center;gap:7px;background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);padding:8px 16px;border-radius:30px;font-size:0.78rem;font-weight:500;color:var(--text-secondary);transition:all 0.3s;}
+.badge:hover{background:rgba(0,212,255,0.12);border-color:rgba(0,212,255,0.4);color:var(--text-primary);}
+.badge svg{width:14px;height:14px;flex-shrink:0;fill:var(--accent-cyan);}
+
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;animation:hero-in 0.9s 0.8s both ease;}
+
+/* Scroll cue */
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.6rem;color:var(--text-muted);letter-spacing:0.15em;z-index:5;}
+.scroll-cue-arrow{width:24px;height:40px;border:1px solid rgba(0,212,255,0.3);border-radius:12px;display:flex;justify-content:center;padding-top:6px;}
+.scroll-cue-arrow::after{content:'';width:4px;height:8px;background:var(--accent-cyan);border-radius:2px;animation:scroll-arrow 1.8s ease-in-out infinite;}
+@keyframes scroll-arrow{0%{opacity:0;transform:translateY(-4px);}50%{opacity:1;}100%{opacity:0;transform:translateY(8px);}}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+#services{padding:100px 0;position:relative;}
+.services-header{text-align:center;margin-bottom:60px;}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px;background:var(--bg-border);}
+.service-card{background:var(--bg-card);padding:36px 32px;position:relative;overflow:hidden;transition:background 0.3s;cursor:default;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:linear-gradient(180deg,var(--accent-cyan),var(--accent-blue));transition:height 0.4s ease;}
+.service-card:hover{background:var(--bg-card2);}
+.service-card:hover::before{height:100%;}
+.service-icon{width:52px;height:52px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:all 0.3s;}
+.service-card:hover .service-icon{background:rgba(0,212,255,0.15);border-color:rgba(0,212,255,0.4);box-shadow:0 0 20px rgba(0,212,255,0.2);}
+.service-icon svg{width:24px;height:24px;fill:var(--accent-cyan);}
+.service-card h3{font-family:var(--font-display);font-size:1.25rem;font-weight:700;letter-spacing:0.03em;margin-bottom:10px;}
+.service-card p{font-size:0.88rem;color:var(--text-secondary);line-height:1.65;}
+.service-tag{display:inline-block;margin-top:16px;font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.1em;color:var(--accent-cyan);opacity:0;transition:opacity 0.3s;}
+.service-card:hover .service-tag{opacity:1;}
+
+/* ============================================================
+   PRODUCTS
+============================================================ */
+#products{padding:100px 0;background:var(--bg-deep);}
+.products-header{text-align:center;margin-bottom:60px;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.product-card{background:var(--bg-card);border:1px solid var(--bg-border);border-radius:var(--radius-lg);overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 30px rgba(0,212,255,0.08);}
+.product-img{height:200px;position:relative;overflow:hidden;}
+.product-img-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;}
+.product-img-bg svg{width:80px;height:80px;opacity:0.9;filter:drop-shadow(0 0 20px var(--accent-cyan));}
+.product-label{position:absolute;top:14px;left:14px;background:rgba(0,212,255,0.15);border:1px solid rgba(0,212,255,0.4);padding:4px 12px;border-radius:20px;font-family:var(--font-mono);font-size:0.62rem;letter-spacing:0.1em;color:var(--accent-cyan);}
+.product-body{padding:24px;}
+.product-body h3{font-family:var(--font-display);font-size:1.2rem;font-weight:700;margin-bottom:6px;}
+.product-body .model{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-bottom:12px;}
+.product-features{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
+.product-features li{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--text-secondary);}
+.product-features li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent-cyan);flex-shrink:0;}
+.product-footer{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--bg-border);}
+.product-brand{font-family:var(--font-mono);font-size:0.68rem;color:var(--text-muted);letter-spacing:0.1em;}
+.product-cta{font-family:var(--font-display);font-size:0.82rem;font-weight:600;color:var(--accent-cyan);letter-spacing:0.05em;transition:color 0.2s;}
+.product-cta:hover{color:#fff;}
+
+/* ============================================================
+   STATS
+============================================================ */
+#stats{padding:100px 0;position:relative;overflow:hidden;}
+.stats-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,136,255,0.06),rgba(0,212,255,0.03));}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--bg-border);border:1px solid var(--bg-border);}
+.stat-box{background:var(--bg-card);padding:44px 32px;text-align:center;position:relative;overflow:hidden;}
+.stat-box::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent-cyan),transparent);transform:scaleX(0);transition:transform 0.5s ease;}
+.stat-box:hover::after{transform:scaleX(1);}
+.stat-number{font-family:var(--font-display);font-size:3.2rem;font-weight:700;color:var(--accent-cyan);line-height:1;margin-bottom:8px;display:flex;align-items:baseline;justify-content:center;gap:2px;}
+.stat-suffix{font-size:1.8rem;}
+.stat-label{font-size:0.82rem;color:var(--text-secondary);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* Testimonials */
+.testimonials{margin-top:80px;}
+.testimonials-title{text-align:center;font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:40px;}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.testimonial-card{background:var(--bg-card);border:1px solid var(--bg-border);border-radius:var(--radius-lg);padding:28px;position:relative;transition:border-color 0.3s;}
+.testimonial-card:hover{border-color:rgba(0,212,255,0.3);}
+.testimonial-card::before{content:'\201C';font-family:Georgia,serif;font-size:5rem;color:rgba(0,212,255,0.12);position:absolute;top:-10px;left:20px;line-height:1;}
+.testimonial-text{font-size:0.9rem;color:var(--text-secondary);line-height:1.7;margin-bottom:20px;position:relative;z-index:1;}
+.testimonial-author{display:flex;align-items:center;gap:12px;}
+.author-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1rem;color:#050810;flex-shrink:0;}
+.author-name{font-family:var(--font-display);font-weight:600;font-size:0.95rem;}
+.author-role{font-size:0.75rem;color:var(--text-muted);}
+.stars{color:#ffd700;font-size:0.75rem;letter-spacing:2px;margin-bottom:4px;}
+
+/* Brands */
+.brands{margin-top:70px;text-align:center;}
+.brands-label{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.2em;color:var(--text-muted);margin-bottom:28px;text-transform:uppercase;}
+.brands-row{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap;}
+.brand-badge{background:var(--bg-card);border:1px solid var(--bg-border);padding:16px 32px;border-radius:var(--radius-lg);font-family:var(--font-display);font-weight:700;font-size:1.4rem;letter-spacing:0.05em;color:var(--text-muted);transition:all 0.3s;}
+.brand-badge:hover{border-color:rgba(0,212,255,0.4);color:var(--text-primary);}
+.brand-badge.hik{color:#cc2229;}
+.brand-badge.hik:hover{color:#ff3344;border-color:rgba(204,34,41,0.4);}
+.brand-badge.dah{color:#1a78c2;}
+.brand-badge.dah:hover{color:#3399ff;border-color:rgba(26,120,194,0.4);}
+
+/* ============================================================
+   WHY CHOOSE US
+============================================================ */
+#why{padding:100px 0;background:var(--bg-deep);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.why-visual{position:relative;}
+.why-visual-core{background:var(--bg-card);border:1px solid var(--bg-border);border-radius:var(--radius-lg);padding:36px;position:relative;overflow:hidden;}
+.why-visual-core::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,212,255,0.04),transparent);pointer-events:none;}
+.radar-wrap{width:200px;height:200px;margin:0 auto 30px;position:relative;}
+.radar-ring{position:absolute;border:1px solid rgba(0,212,255,0.15);border-radius:50%;}
+.radar-ring:nth-child(1){inset:0;}
+.radar-ring:nth-child(2){inset:20px;}
+.radar-ring:nth-child(3){inset:40px;}
+.radar-ring:nth-child(4){inset:60px;background:rgba(0,212,255,0.05);}
+.radar-line{position:absolute;top:50%;left:50%;width:50%;height:1px;background:linear-gradient(90deg,rgba(0,212,255,0.8),transparent);transform-origin:left center;animation:radar-spin 4s linear infinite;}
+@keyframes radar-spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.radar-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent-cyan);box-shadow:0 0 10px var(--accent-cyan);}
+.radar-dot:nth-child(3){top:25%;left:65%;animation:radar-blink 3s 0.5s ease-in-out infinite;}
+.radar-dot:nth-child(4){top:60%;left:30%;animation:radar-blink 3s 1.2s ease-in-out infinite;}
+.radar-dot:nth-child(5){top:70%;left:75%;animation:radar-blink 3s 2s ease-in-out infinite;}
+@keyframes radar-blink{0%,100%{opacity:1;}50%{opacity:0.1;}}
+.coverage-label{text-align:center;font-family:var(--font-mono);font-size:0.7rem;color:var(--accent-cyan);letter-spacing:0.1em;}
+.why-stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg-border);margin-top:24px;border-top:1px solid var(--bg-border);}
+.why-stat-mini{background:var(--bg-card2);padding:16px;text-align:center;}
+.why-stat-mini strong{font-family:var(--font-display);font-size:1.4rem;color:var(--accent-cyan);}
+.why-stat-mini span{display:block;font-size:0.72rem;color:var(--text-muted);}
+
+.why-points{display:flex;flex-direction:column;gap:24px;margin-top:36px;}
+.why-point{display:flex;gap:18px;align-items:flex-start;}
+.why-point-icon{width:44px;height:44px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.3s;}
+.why-point:hover .why-point-icon{background:rgba(0,212,255,0.15);box-shadow:0 0 15px rgba(0,212,255,0.2);}
+.why-point-icon svg{width:20px;height:20px;fill:var(--accent-cyan);}
+.why-point-text h4{font-family:var(--font-display);font-size:1rem;font-weight:700;margin-bottom:4px;letter-spacing:0.03em;}
+.why-point-text p{font-size:0.83rem;color:var(--text-secondary);line-height:1.6;}
+
+/* ============================================================
+   GALLERY
+============================================================ */
+#gallery{padding:100px 0;}
+.gallery-header{text-align:center;margin-bottom:50px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:6px;}
+.gallery-item{position:relative;overflow:hidden;border-radius:var(--radius);cursor:pointer;}
+.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gallery-item:nth-child(4){grid-column:span 2;}
+.gallery-img{width:100%;height:100%;min-height:180px;object-fit:cover;transition:transform 0.5s ease;}
+.gallery-item:hover .gallery-img{transform:scale(1.05);}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,8,16,0.85));opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:16px;}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-caption{font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-cyan);letter-spacing:0.1em;}
+/* Gallery placeholders using CSS gradients */
+.gp-1{background:linear-gradient(135deg,#0a1628 0%,#0d2040 50%,#061424 100%);}
+.gp-2{background:linear-gradient(135deg,#0c1a30 0%,#153050 50%,#0a1828 100%);}
+.gp-3{background:linear-gradient(135deg,#081220 0%,#0e1e35 50%,#060e1a 100%);}
+.gp-4{background:linear-gradient(135deg,#0a1525 0%,#112035 50%,#080f1e 100%);}
+.gp-5{background:linear-gradient(135deg,#091420 0%,#0f1d30 50%,#060c18 100%);}
+.gp-6{background:linear-gradient(135deg,#0c1828 0%,#152438 50%,#091520 100%);}
+.gallery-inner-content{width:100%;height:100%;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;}
+.gallery-cam-icon{opacity:0.25;}
+.gallery-cam-icon svg{width:48px;height:48px;fill:var(--accent-cyan);}
+.gallery-inner-content span{font-family:var(--font-mono);font-size:0.6rem;color:rgba(0,212,255,0.4);letter-spacing:0.12em;}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+#contact{padding:100px 0;background:var(--bg-deep);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start;}
+.contact-info h2{font-family:var(--font-display);font-size:2.2rem;font-weight:700;margin-bottom:16px;}
+.contact-info p{color:var(--text-secondary);line-height:1.7;margin-bottom:32px;}
+.contact-items{display:flex;flex-direction:column;gap:18px;margin-bottom:32px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;}
+.contact-item-icon{width:40px;height:40px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.contact-item-icon svg{width:18px;height:18px;fill:var(--accent-cyan);}
+.contact-item-text strong{display:block;font-family:var(--font-display);font-size:0.9rem;font-weight:600;margin-bottom:2px;}
+.contact-item-text span{font-size:0.83rem;color:var(--text-secondary);}
+.map-placeholder{margin-top:8px;height:180px;background:var(--bg-card);border:1px solid var(--bg-border);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.map-placeholder::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:25px 25px;}
+.map-pin{display:flex;flex-direction:column;align-items:center;gap:8px;z-index:1;}
+.map-pin svg{width:32px;height:32px;fill:var(--red-alert);}
+.map-pin span{font-family:var(--font-mono);font-size:0.65rem;color:var(--accent-cyan);letter-spacing:0.1em;}
+
+/* Contact form */
+.contact-form{background:var(--bg-card);border:1px solid var(--bg-border);border-radius:var(--radius-lg);padding:36px;}
+.form-title{font-family:var(--font-display);font-size:1.4rem;font-weight:700;margin-bottom:6px;}
+.form-sub{font-size:0.82rem;color:var(--text-muted);margin-bottom:28px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{display:flex;flex-direction:column;gap:7px;margin-bottom:16px;}
+.form-group label{font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.12em;color:var(--text-muted);text-transform:uppercase;}
+.form-group input,.form-group select,.form-group textarea{background:rgba(0,212,255,0.04);border:1px solid var(--bg-border);color:var(--text-primary);padding:12px 14px;font-family:var(--font-body);font-size:0.88rem;border-radius:var(--radius);transition:border-color 0.2s,box-shadow 0.2s;outline:none;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(0,212,255,0.5);box-shadow:0 0 0 3px rgba(0,212,255,0.08);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.form-group select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300d4ff' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-group select option{background:var(--bg-card);}
+.form-submit{width:100%;padding:14px;font-family:var(--font-display);font-size:1rem;font-weight:700;letter-spacing:0.08em;background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));color:#050810;border-radius:var(--radius);cursor:pointer;transition:all 0.25s;position:relative;overflow:hidden;}
+.form-submit:hover{box-shadow:0 0 30px rgba(0,212,255,0.4);transform:translateY(-1px);}
+.form-note{text-align:center;margin-top:14px;font-size:0.75rem;color:var(--text-muted);}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{background:var(--bg-void);border-top:1px solid var(--bg-border);padding:60px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand p{font-size:0.85rem;color:var(--text-secondary);line-height:1.7;margin-top:16px;margin-bottom:20px;}
+.footer-social{display:flex;gap:10px;}
+.social-btn{width:36px;height:36px;border:1px solid var(--bg-border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.social-btn:hover{border-color:rgba(0,212,255,0.4);background:rgba(0,212,255,0.08);}
+.social-btn svg{width:15px;height:15px;fill:var(--text-secondary);}
+.social-btn:hover svg{fill:var(--accent-cyan);}
+.footer-col h4{font-family:var(--font-display);font-size:0.95rem;font-weight:700;letter-spacing:0.05em;margin-bottom:16px;color:var(--text-primary);}
+.footer-col ul{display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{font-size:0.83rem;color:var(--text-secondary);transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--accent-cyan);}
+.footer-contact-item{font-size:0.83rem;color:var(--text-secondary);margin-bottom:10px;display:flex;align-items:flex-start;gap:8px;}
+.footer-contact-item svg{width:14px;height:14px;fill:var(--accent-cyan);flex-shrink:0;margin-top:3px;}
+.footer-bottom{border-top:1px solid var(--bg-border);padding:20px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.footer-bottom p{font-size:0.78rem;color:var(--text-muted);}
+.footer-legal{display:flex;gap:20px;}
+.footer-legal a{font-size:0.78rem;color:var(--text-muted);transition:color 0.2s;}
+.footer-legal a:hover{color:var(--text-secondary);}
+
+/* ============================================================
+   WHATSAPP FLOAT
+============================================================ */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:900;display:flex;flex-direction:column;align-items:flex-end;gap:10px;}
+.wa-tooltip{background:var(--bg-card);border:1px solid var(--bg-border);padding:8px 16px;border-radius:20px;font-size:0.78rem;color:var(--text-secondary);white-space:nowrap;opacity:0;transform:translateX(10px);transition:all 0.3s;pointer-events:none;}
+.wa-float:hover .wa-tooltip{opacity:1;transform:translateX(0);}
+.wa-btn{width:56px;height:56px;background:linear-gradient(135deg,#128c7e,#25d366);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.4);animation:wa-pulse 3s ease-in-out infinite;transition:transform 0.2s,box-shadow 0.2s;}
+.wa-btn:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.6);}
+.wa-btn svg{width:28px;height:28px;fill:#fff;}
+@keyframes wa-pulse{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4);}50%{box-shadow:0 4px 30px rgba(37,211,102,0.7),0 0 0 10px rgba(37,211,102,0.1);}}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media(max-width:1024px){
+  .why-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .mobile-menu{display:block;}
+  .form-row{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 1;}
+  .gallery-item:nth-child(4){grid-column:span 2;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-status{display:none;}
+  .hud-corner{width:30px;height:30px;}
+}
+@media(max-width:480px){
+  .hero-headline{font-size:2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5a1 1 0 100 2 1 1 0 000-2z"/></svg>
+        </div>
+        <div class="nav-logo-text">Quality Surveillance<span>Security Systems Zimbabwe</span></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#stats" class="nav-link">About</a></li>
+        <li><a href="#gallery" class="nav-link">Portfolio</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" class="mobile-nav-link">Services</a>
+  <a href="#products" class="mobile-nav-link">Products</a>
+  <a href="#stats" class="mobile-nav-link">About</a>
+  <a href="#gallery" class="mobile-nav-link">Portfolio</a>
+  <a href="#contact" class="mobile-nav-link">Contact</a>
+  <a href="#contact" class="btn btn-primary">Get Free Quote</a>
+</div>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-scanlines"></div>
+  <div class="hero-orb"></div>
+  <div class="hud-corner hud-tl"></div>
+  <div class="hud-corner hud-tr"></div>
+  <div class="hud-corner hud-bl"></div>
+  <div class="hud-corner hud-br"></div>
+  <div class="hero-status">
+    <div class="status-dot"></div>
+    <span>SYS:ONLINE</span>
+    <span>//</span>
+    <span>MONITORING:ACTIVE</span>
+    <span>//</span>
+    <span>HARARE,ZW</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Zimbabwe's Trusted Security Partner</div>
+    <h1 class="hero-headline">Professional <em>CCTV & Security</em><br>Installations Across Zimbabwe</h1>
+    <p class="hero-sub">From Hikvision 4K surveillance to electric fencing, access control, and boom gates — we design, supply, and install complete security systems for homes, businesses, schools, and warehouses.</p>
+    <div class="trust-badges">
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        Free Site Assessment
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Certified Installation
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+        24/7 Support
+      </div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Warranty Included
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        Request a Quote
+      </a>
+      <a href="https://wa.me/263XXXXXXX" target="_blank" class="btn btn-whatsapp">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us Now
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="scroll-cue-arrow"></div>SCROLL</div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Complete <span class="highlight">Security Solutions</span></h2>
+      <p style="color:var(--text-secondary);max-width:520px;margin:12px auto 0;">From consultation to installation and ongoing support — we handle every aspect of your security infrastructure.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5a1 1 0 100 2 1 1 0 000-2z"/></svg>
+        </div>
+        <h3>CCTV Installation</h3>
+        <p>HD and 4K surveillance camera systems professionally installed for homes, offices, and industrial facilities across Zimbabwe.</p>
+        <div class="service-tag">→ VIEW PACKAGES</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </div>
+        <h3>Access Control</h3>
+        <p>Biometric, card-swipe, and PIN-based access control systems. Control who enters your premises at every point.</p>
+        <div class="service-tag">→ LEARN MORE</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
+        <h3>Boom Gates</h3>
+        <p>Automated boom gate systems for parking, entry/exit control at office complexes, residential estates, and warehouses.</p>
+        <div class="service-tag">→ GET QUOTE</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+        </div>
+        <h3>Electric Fencing</h3>
+        <p>High-voltage electric fence installation with energisers, alarms, and monitoring for perimeter protection.</p>
+        <div class="service-tag">→ SPECIFICATIONS</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 6h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg>
+        </div>
+        <h3>Alarm Systems</h3>
+        <p>Intruder detection, motion sensors, glass-break detectors, and 24/7 monitored alarm systems with rapid response.</p>
+        <div class="service-tag">→ LEARN MORE</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.86.18-1.3C18 2.12 15.88 0 13.3 0c-1.39 0-2.51.6-3.3 1.53L9 3 7.7 1.53C6.91.6 5.79 0 4.4 0 2.12 0 0 2.12 0 4.7c0 .44.11.86.18 1.3H0c0 1.1.9 2 2 2h16a2 2 0 002-2zm-.96 6.68A2 2 0 0118 14H6a2 2 0 00-1.04 1.68L4 22h16l-.96-9.32z"/></svg>
+        </div>
+        <h3>Hikvision & Dahua Supply</h3>
+        <p>Official authorised supplier of Hikvision and Dahua products. Genuine equipment with full manufacturer warranty.</p>
+        <div class="service-tag">→ SHOP NOW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PRODUCTS
+============================================================ -->
+<section id="products">
+  <div class="container">
+    <div class="products-header reveal">
+      <div class="section-label">Featured Products</div>
+      <h2 class="section-title">Camera <span class="highlight">Packages</span></h2>
+      <p style="color:var(--text-secondary);max-width:520px;margin:12px auto 0;">Industry-leading Hikvision and Dahua systems, spec'd and sized for every environment.</p>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img gp-1">
+          <div class="product-img-bg gp-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.7)" stroke-width="1.5"><path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+          </div>
+          <div class="product-label">BEST FOR HOME</div>
+        </div>
+        <div class="product-body">
+          <h3>Home Starter Pack</h3>
+          <div class="model">HIKVISION DS-2CD2143G2-I</div>
+          <ul class="product-features">
+            <li>4 × 4MP AcuSense Cameras</li>
+            <li>8-Channel NVR Included</li>
+            <li>Night Vision up to 40m</li>
+            <li>Mobile Remote Viewing</li>
+            <li>1TB HDD Storage</li>
+          </ul>
+          <div class="product-footer">
+            <span class="product-brand">HIKVISION</span>
+            <a href="#contact" class="product-cta">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal" style="transition-delay:0.15s">
+        <div class="product-img gp-2">
+          <div class="product-img-bg gp-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,136,255,0.8)" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <div class="product-label">BEST FOR OFFICE</div>
+        </div>
+        <div class="product-body">
+          <h3>Office Pro System</h3>
+          <div class="model">DAHUA IPC-HDW3849H-AS-PV</div>
+          <ul class="product-features">
+            <li>8 × 8MP Full Colour Cameras</li>
+            <li>16-Channel NVR + RAID</li>
+            <li>AI Facial Detection</li>
+            <li>Two-Way Audio</li>
+            <li>2TB HDD + Cloud Backup</li>
+          </ul>
+          <div class="product-footer">
+            <span class="product-brand">DAHUA</span>
+            <a href="#contact" class="product-cta">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal" style="transition-delay:0.3s">
+        <div class="product-img gp-3">
+          <div class="product-img-bg gp-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="rgba(0,212,255,0.7)" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="product-label">BEST FOR WAREHOUSE</div>
+        </div>
+        <div class="product-body">
+          <h3>Warehouse Elite</h3>
+          <div class="model">HIKVISION DS-2DE4425IWG-E</div>
+          <ul class="product-features">
+            <li>16 × 4K PTZ Cameras</li>
+            <li>32-Channel Enterprise NVR</li>
+            <li>350° Pan / 90° Tilt</li>
+            <li>LPR License Plate Recognition</li>
+            <li>4TB Redundant Storage</li>
+          </ul>
+          <div class="product-footer">
+            <span class="product-brand">HIKVISION</span>
+            <a href="#contact" class="product-cta">Get Quote →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS + TESTIMONIALS + BRANDS
+============================================================ -->
+<section id="stats">
+  <div class="stats-bg"></div>
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat-box">
+        <div class="stat-number"><span class="counter" data-target="500">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Installations Completed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><span class="counter" data-target="200">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><span class="counter" data-target="10">0</span><span class="stat-suffix">+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number"><span class="counter" data-target="7">0</span></div>
+        <div class="stat-label">Cities Covered</div>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="testimonials reveal">
+      <h3 class="testimonials-title">What Our <span class="highlight">Clients Say</span></h3>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Quality Surveillance installed a full 16-camera system across our factory. Professional from start to finish. The remote monitoring has already helped us prevent a break-in attempt. Highly recommended.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">TM</div>
+            <div>
+              <div class="author-name">Takudzwa Mhandu</div>
+              <div class="author-role">Operations Manager — Harare Manufacturing</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">We had cameras installed for our school campus. The team was fast, respectful of our environment, and explained the system fully to our admin staff. Great value for money and excellent quality equipment.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SR</div>
+            <div>
+              <div class="author-name">Sister Rutendo</div>
+              <div class="author-role">Principal — St. Mary's Secondary School</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The electric fencing and boom gate they installed at our complex has transformed security. Response time when we had an issue was under 2 hours. Very impressed and we've already referred them twice.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">CN</div>
+            <div>
+              <div class="author-name">Charles Ndlovu</div>
+              <div class="author-role">Estate Manager — Borrowdale Residences</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Brands -->
+    <div class="brands reveal">
+      <p class="brands-label">Authorised Supplier & Installer</p>
+      <div class="brands-row">
+        <div class="brand-badge hik">HIKVISION</div>
+        <div class="brand-badge dah">DAHUA</div>
+        <div class="brand-badge">DSC</div>
+        <div class="brand-badge">AJAX</div>
+        <div class="brand-badge">ZKTeco</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WHY CHOOSE US
+============================================================ -->
+<section id="why">
+  <div class="container">
+    <div style="margin-bottom:48px" class="reveal">
+      <div class="section-label">Our Advantage</div>
+      <h2 class="section-title">Why <span class="highlight">Choose Us</span></h2>
+    </div>
+    <div class="why-grid">
+      <div class="reveal-left">
+        <div class="why-visual-core">
+          <div class="radar-wrap">
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-line"></div>
+            <div class="radar-dot"></div>
+            <div class="radar-dot"></div>
+            <div class="radar-dot"></div>
+          </div>
+          <p class="coverage-label">// ACTIVE MONITORING — HARARE HQ //</p>
+          <div class="why-stats-mini">
+            <div class="why-stat-mini"><strong>24/7</strong><span>Support Hours</span></div>
+            <div class="why-stat-mini"><strong>&lt;2hr</strong><span>Response Time</span></div>
+            <div class="why-stat-mini"><strong>100%</strong><span>Genuine Products</span></div>
+            <div class="why-stat-mini"><strong>5yr</strong><span>Max Warranty</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="why-point-text">
+              <h4>Certified & Experienced Team</h4>
+              <p>Our technicians are fully certified in Hikvision and Dahua systems with 10+ years in the security industry. Every installation meets international standards.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+            </div>
+            <div class="why-point-text">
+              <h4>Full Warranty & Aftercare</h4>
+              <p>All installations come with a minimum 1-year workmanship warranty. Equipment warranties up to 5 years. We stand by every system we install.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 5h-2v6l5.25 3.15.75-1.23-4-2.42V7z"/></svg>
+            </div>
+            <div class="why-point-text">
+              <h4>Fast Response, Every Time</h4>
+              <p>Service calls answered within hours, not days. Our Harare-based team covers installations and support across Zimbabwe with guaranteed turnaround times.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-point-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="why-point-text">
+              <h4>Zimbabwe-Wide Coverage</h4>
+              <p>Based in Harare with installations across Bulawayo, Mutare, Gweru, Masvingo, Kwekwe, and nationwide. No project is too large or too remote.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALLERY
+============================================================ -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Installation <span class="highlight">Portfolio</span></h2>
+      <p style="color:var(--text-secondary);max-width:520px;margin:12px auto 0;">A selection of completed installations across commercial, residential, and industrial sites in Zimbabwe.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="gallery-img gp-1 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,212,255,0.7)"><path d="M15 10l4.553-2.069A1 1 0 0121 8.882v6.236a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg></div>
+          <span>WAREHOUSE — HARARE SOUTH</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">16-Camera 4K System — Industrial</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img gp-2 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,136,255,0.7)"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg></div>
+          <span>OFFICE BLOCK — CBD</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">Access Control + CCTV Integration</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img gp-3 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,212,255,0.7)"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></div>
+          <span>RESIDENCE — BORROWDALE</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">Electric Fence + Alarm System</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img gp-4 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,136,255,0.7)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+          <span>ESTATE — MOUNT PLEASANT</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">Boom Gate + Intercom System</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img gp-5 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,212,255,0.7)"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+          <span>SCHOOL — BUDIRIRO</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">Campus-Wide Surveillance Network</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-img gp-6 gallery-inner-content">
+          <div class="gallery-cam-icon"><svg viewBox="0 0 24 24" fill="rgba(0,136,255,0.7)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5z"/></svg></div>
+          <span>RETAIL — WESTGATE</span>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-caption">8-Camera Retail Security Package</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:60px;">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Request a <span class="highlight">Free Quote</span></h2>
+      <p style="color:var(--text-secondary);max-width:500px;margin:12px auto 0;">Tell us about your security needs and we'll design a custom solution within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Office Location</strong>
+              <span>123 Samora Machel Avenue, Harare, Zimbabwe</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Phone & WhatsApp</strong>
+              <span>+263 77 XXX XXXX / +263 71 XXX XXXX</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <span>info@qualitysurveillance.co.zw</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 5h-2v6l5.25 3.15.75-1.23-4-2.42V7z"/></svg>
+            </div>
+            <div class="contact-item-text">
+              <strong>Business Hours</strong>
+              <span>Mon–Fri: 8:00–18:00 · Sat: 9:00–14:00 · 24/7 Emergency Line</span>
+            </div>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <div class="map-pin">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <span>HARARE, ZIMBABWE</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <h3 class="form-title">Get Your Free Quote</h3>
+        <p class="form-sub">We'll respond within 24 hours with a tailored proposal.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="John Moyo">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+263 77 000 0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@company.co.zw">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option value="" disabled selected>Select a service</option>
+              <option>CCTV Installation</option>
+              <option>Access Control</option>
+              <option>Electric Fencing</option>
+              <option>Boom Gate</option>
+              <option>Alarm System</option>
+              <option>Full Security Audit</option>
+              <option>Equipment Supply</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Location</label>
+            <input type="text" placeholder="e.g. Borrowdale, Harare">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Tell Us More (Optional)</label>
+          <textarea placeholder="e.g. 3-storey office, 20 staff, need cameras + access control..."></textarea>
+        </div>
+        <button type="button" class="form-submit" onclick="handleSubmit(this)">SEND QUOTE REQUEST →</button>
+        <p class="form-note">🔒 Your information is secure and never shared with third parties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="margin-bottom:4px">
+          <div class="nav-logo-icon">
+            <svg viewBox="0 0 24 24" fill="#050810"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-5.5a1 1 0 100 2 1 1 0 000-2z"/></svg>
+          </div>
+          <div class="nav-logo-text">Quality Surveillance<span>Security Systems Zimbabwe</span></div>
+        </a>
+        <p>Zimbabwe's trusted partner for professional CCTV, access control, electric fencing, and complete security system installations since 2014.</p>
+        <div class="footer-social">
+          <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" class="social-btn"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+          <a href="https://wa.me/263XXXXXXX" class="social-btn"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">CCTV Installation</a></li>
+          <li><a href="#services">Access Control</a></li>
+          <li><a href="#services">Electric Fencing</a></li>
+          <li><a href="#services">Boom Gates</a></li>
+          <li><a href="#services">Alarm Systems</a></li>
+          <li><a href="#services">Equipment Supply</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#products">Hikvision Cameras</a></li>
+          <li><a href="#products">Dahua Cameras</a></li>
+          <li><a href="#products">NVR & DVR Systems</a></li>
+          <li><a href="#products">Access Controllers</a></li>
+          <li><a href="#products">Alarm Panels</a></li>
+          <li><a href="#products">Boom Gate Systems</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>123 Samora Machel Ave, Harare</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <span>+263 77 XXX XXXX</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>info@qualitysurveillance.co.zw</span>
+        </div>
+        <a href="#contact" class="btn btn-outline" style="margin-top:16px;font-size:0.82rem;padding:10px 20px;">Get Free Quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Quality Surveillance (Pvt) Ltd. All Rights Reserved. Reg. No. XXXX/XXXX/XXXX</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Site Map</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<div class="wa-float">
+  <div class="wa-tooltip">Chat with us on WhatsApp</div>
+  <a href="https://wa.me/263XXXXXXX" target="_blank" class="wa-btn">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+/* ============================
+   NAVBAR: scroll + active links
+============================ */
+const navbar = document.getElementById('navbar');
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  // Sticky nav
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  // Active nav link
+  let current = '';
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 100) {
+      current = section.getAttribute('id');
+    }
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) {
+      link.classList.add('active');
+    }
+  });
+});
+
+/* ============================
+   HAMBURGER MENU
+============================ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+
+document.querySelectorAll('.mobile-nav-link, .mobile-menu .btn').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+/* ============================
+   INTERSECTION OBSERVER (Reveals + Counters)
+============================ */
+let countersStarted = false;
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+      // Staggered children
+      const cards = entry.target.querySelectorAll('.service-card, .product-card, .testimonial-card, .why-point');
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, i * 100);
+      });
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+  revealObserver.observe(el);
+});
+
+// Counter observer
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting && !countersStarted) {
+      countersStarted = true;
+      animateCounters();
+    }
+  });
+}, { threshold: 0.3 });
+
+const statsSection = document.getElementById('stats');
+if (statsSection) counterObserver.observe(statsSection);
+
+function animateCounters() {
+  document.querySelectorAll('.counter').forEach(counter => {
+    const target = parseInt(counter.getAttribute('data-target'));
+    const duration = 2200;
+    const step = target / (duration / 16);
+    let current = 0;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      counter.textContent = Math.floor(current);
+    }, 16);
+  });
+}
+
+/* ============================
+   SERVICE CARD STAGGER on load
+============================ */
+document.querySelectorAll('.service-card, .why-point').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(20px)';
+  card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+});
+
+/* ============================
+   FORM SUBMIT
+============================ */
+function handleSubmit(btn) {
+  btn.textContent = 'SENDING...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = '✓ QUOTE REQUEST SENT!';
+    btn.style.background = 'linear-gradient(135deg, #00c853, #00e676)';
+    setTimeout(() => {
+      btn.textContent = 'SEND QUOTE REQUEST →';
+      btn.disabled = false;
+      btn.style.background = '';
+    }, 4000);
+  }, 1500);
+}
+
+/* ============================
+   HERO TYPING EFFECT
+============================ */
+(function() {
+  const statusEl = document.querySelector('.hero-status');
+  if (!statusEl) return;
+  const msgs = ['SYS:ONLINE', 'CAMS:ACTIVE', 'MONITORING:ZW', 'STATUS:SECURE'];
+  let idx = 0;
+  const span = statusEl.querySelector('span');
+  setInterval(() => {
+    idx = (idx + 1) % msgs.length;
+    if (span) span.textContent = msgs[idx];
+  }, 3000);
+})();
+</script>
+</body>
+</html>
